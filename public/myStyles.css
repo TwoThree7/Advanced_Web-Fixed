@@ -1,0 +1,387 @@
+/* ==========================================================
+   1. Base and utilities
+   ========================================================== */
+body {
+    margin: 0;
+    background: #f5f5f7;
+    color: #1d1d1f;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+.d-none { display: none !important; }
+.bold { font-weight: 600; color: #1d1d1f; }
+.subtle { font-size: 15px; font-weight: 400; color: #929292; }
+
+/* ==========================================================
+   2. Layout
+   ========================================================== */
+.site-main {
+    min-height: 80vh;
+    padding: 24px;
+}
+.site-footer {
+    min-height: 10vh;
+    padding: 16px 24px;
+    text-align: center;
+    color: #6e6e73;
+}
+
+/* ==========================================================
+   3. Navigation
+   ========================================================== */
+.site-nav {
+    position: sticky;
+    top: 1rem;
+    z-index: 50;
+    display: flex;
+    justify-content: center;
+    padding: 0 1rem;
+    
+    font-size: 14px;
+}
+.nav-container {
+    padding: 6px;
+    border-radius: 78px; /* Use 999px for a guaranteed full pill shape */
+    
+    /* Slightly lower opacity so the background refracts through clearly */
+    background: linear-gradient(
+        135deg,
+        rgba(219, 234, 254, 0.32) 0%,
+        rgba(233, 213, 255, 0.32) 100%
+    );
+    
+    /* Stronger frost + saturation boost to mimic light refracting through glass */
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    
+    /* Crisp outer rim */
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    
+    /* Layered shadows: soft drop shadow + glossy top inner highlight + subtle bottom depth */
+    box-shadow: 
+        0 8px 32px rgba(31, 38, 135, 0.12),
+        inset 0 1px 1px rgba(255, 255, 255, 0.85),
+        inset 0 -1px 2px rgba(255, 255, 255, 0.25);
+}
+.site-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+}
+.site-links a {
+    padding: 8px 14px;
+    border-radius: 999px;
+    color: #1e1e1e;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color .2s ease;
+}
+.site-links a:hover,
+.site-links a:focus-visible { background: rgb(0 0 0 / .07); }
+.site-links a.active {
+    background: #5a73e4;
+    color: #fff;
+}
+.nav-avatar { margin-left: 6px; border-radius: 50%; background: #fff; }
+
+/* ==========================================================
+   4. Headings and cards
+   ========================================================== */
+.my-hero-text {
+    margin: 32px 0 48px;
+    font-size: clamp(48px, 8vw, 80px);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    text-align: center;
+}
+.my-tile,
+.my-tile-no-rot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 48px 32px;
+    border-radius: 28px;
+    text-align: center;
+
+    /* Frosted blue-to-purple glass gradient */
+    background: linear-gradient(
+        135deg,
+        rgba(219, 234, 254, 0.35) 0%,
+        rgba(233, 213, 255, 0.35) 100%
+    );
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px) saturate(180%);
+
+    /* Glass rim & specular highlights */
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 
+        0 8px 32px rgba(31, 38, 135, 0.08),
+        inset 0 1px 1px rgba(255, 255, 255, 0.85),
+        inset 0 -1px 2px rgba(255, 255, 255, 0.25);
+}
+
+.my-tile,
+.my-tile-no-rot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 48px 32px;
+    border-radius: 28px;
+    text-align: center;
+
+    /* Neutral frosted glass: pure white top-left fading to soft silver-white */
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(244, 245, 247, 0.55) 100%
+    );
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px) saturate(140%);
+
+    /* Crisp white glass rim & specular highlights */
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.05),
+        inset 0 1px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.my-tile { 
+    transition: transform .3s ease, box-shadow .3s ease, background .3s ease, border-color .3s ease; 
+}
+
+.my-tile:hover {
+    transform: translateY(-8px) rotate(.5deg);
+    
+    /* Brighter pure glass reflection on hover */
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.85) 0%,
+        rgba(248, 249, 250, 0.70) 100%
+    );
+    border-color: rgba(255, 255, 255, 1);
+    box-shadow: 
+        0 14px 36px rgba(0, 0, 0, 0.08),
+        inset 0 1px 2px rgba(255, 255, 255, 1),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.my-tile-no-rot {
+    max-width: 440px;
+    margin: 40px auto;
+    padding: 40px 32px;
+}
+
+.tile-title { 
+    font-size: 32px; 
+    font-weight: 600; 
+    letter-spacing: -0.01em; 
+    color: #1d1d1f; 
+}
+
+.tile-subtitle { 
+    margin: 12px 0 24px; 
+    font-size: 17px; 
+    color: #515154; 
+}
+
+/* ==========================================================
+   5. Buttons
+   ========================================================== */
+.my-badge-b {
+    margin-top: auto;
+    padding: 12px 24px;
+    border-radius: 999px;
+    background: #0071e3;
+    color: #fff;
+}
+.my-badge-b:hover { background: #0077ed; }
+button.my-badge-b { width: 100%; border: 0; cursor: pointer; }
+button.my-badge-b.secondary { margin-top: 12px; background: #e8e8ed; color: #1d1d1f; }
+button.my-badge-b.danger { margin-top: 12px; background: transparent; color: #c9252d; }
+
+/* ==========================================================
+   6. Forms
+   ========================================================== */
+.my-label {
+    display: block;
+    margin: 0 0 6px 4px;
+    font-size: 14px;
+    color: #6e6e73;
+    text-align: left;
+}
+.my-input {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    margin-bottom: 20px;
+    padding: 14px 16px;
+    border: 1px solid #d2d2d7;
+    border-radius: 30px;
+}
+.my-input:focus { outline: 3px solid rgb(0 113 227 / .4); border-color: #0071e3; }
+.my-input:disabled { background: #f5f5f7; color: #6e6e73; }
+
+/* ==========================================================
+   7. Avatars
+   ========================================================== */
+.avatar-current { margin: 0 auto 16px; border-radius: 50%; }
+.avatar-picker {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 0;
+    border: 0;
+}
+.avatar-picker label { position: relative; justify-self: center; cursor: pointer; }
+.avatar-picker input { position: absolute; opacity: 0; }
+.avatar-picker img { border-radius: 50%; }
+.avatar-picker input:checked + img { box-shadow: 0 0 0 3px #0071e3; }
+.avatar-picker input:focus-visible + img { outline: 3px solid #1d1d1f; outline-offset: 4px; }
+
+/* ==========================================================
+   8. Matches
+   ========================================================== */
+.match-tile { cursor: pointer; }
+.match-tile.is-bye { cursor: default; opacity: .7; }
+
+.invalid{
+    background-color: red;
+}
+.my-responsive-input{
+    transition: transform .3s ease, box-shadow .3s ease, background .3s ease, border-color .3s ease; 
+}
+.my-responsive-input:hover{
+    transform: translateY(-4px);
+}
+.my-stat-ring {
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.my-stat-ring:hover {
+    transform: translateY(-5px);
+}
+.red-dot{
+    height: 10px;
+    width: 25px;
+    border-radius: 25px;
+    color: #ff3b30;
+    background-color : #ff3b30;
+}
+.green-dot{
+    height: 10px;
+    width: 25px;
+    border-radius: 25px;
+   color: #34c759;
+    background-color : #34c759;
+}
+.blue-dot{
+    height: 10px;
+    width: 25px;
+    border-radius: 25px;
+    color: #007aff;
+    background-color : #007aff;
+}
+#stat-ring-key {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top:20px;
+}
+
+.stat-key-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.blank-tile {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+    padding: 24px 20px;
+    min-height: 260px;
+}
+
+.stat-bar-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+}
+
+.stat-key-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Full-width transparent background track */
+.stat-bar-track {
+    position: relative;
+    width: 100%;
+    height: 12px;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+/* Percentage foreground fill */
+.stat-bar-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    transition: width 0.4s ease;
+}
+
+
+.red-bar-tr   { background-color: rgba(255, 59, 48, 0.14); }
+.red-bar      { background-color: #ff3b30; }
+
+.green-bar-tr { background-color: rgba(52, 199, 89, 0.16); }
+.green-bar    { background-color: #34c759; }
+
+.blue-bar-tr  { background-color: rgba(0, 122, 255, 0.15); }
+.blue-bar     { background-color: #007aff; }
+.profile-layout {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    align-items: stretch;           /* was: start */
+    box-sizing: border-box;
+}
+
+.right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.ring-and-blank-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;   /* the bottom row takes the spare height */
+    flex: 1;                        /* fills the right column */
+    gap: 20px;
+    width: 100%;
+}
+
+#stats-tile {
+    grid-column: 1 / -1;            /* spans both columns */
+    align-items: stretch;
+    min-height: 260px;
+}
+
+.stats-table th,
+.stats-table td {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08); /* the old white line was invisible on your light tiles */
+}
